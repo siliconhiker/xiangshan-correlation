@@ -2,12 +2,12 @@
 # 格式：路径  远端  分支  提交。嵌套子模块列在所属组件下面，路径相对于仓库根目录。
 # GEM5-XS 与 LibCheckpointAlpha-gem5-kmhv2 的基线提交见 kmhv2-baseline 标签，本地改动在其后的提交中。
 
-GEM5-XS  git@github.com:BeenLi/GEM5-XS.git  kmhv2-align  5b9124ed728203f643c3a3846ef0315d2caa69ee
+GEM5-XS  git@github.com:siliconhiker/GEM5-XS.git  kmhv2-align  5b9124ed728203f643c3a3846ef0315d2caa69ee
 
 GEM5-XS/ext/dramsim3/DRAMsim3  https://github.com/umd-memsys/DRAMsim3.git  master  29817593b3389f1337235d63cac515024ab8fd6e
   GEM5-XS/ext/dramsim3/DRAMsim3/ext/SuperLU_MT_3.1  68739c5a23cc48c9a13d28793834e4fee95d33ee  (未初始化，未导入)
 
-XiangShan  git@github.com:BeenLi/XiangShan.git  kunminghu-v2  f86f50b834c26597426b5ede7c25afaff84d11ce
+XiangShan  git@github.com:siliconhiker/XiangShan.git  kunminghu-v2  f86f50b834c26597426b5ede7c25afaff84d11ce
   XiangShan/ChiselAIA  c8be865e4fa60d40831ff29e0a30d4269f5ff5b9
   XiangShan/ChiselAIA/Utility  b943a200635b6e0b06e96517aa086f4bf754c10d
   XiangShan/ChiselAIA/Utility/rocket-chip  dc2d83f5511232a228e3cb90a3aeba474d8ee702
