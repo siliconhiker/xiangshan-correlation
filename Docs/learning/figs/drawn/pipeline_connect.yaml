@@ -1,0 +1,42 @@
+title: "PipelineConnect.connect：带握手的级间寄存器（XiangShan/utility PipelineConnect.scala:101-120）"
+# valid 寄存器：when(rightOutFire) 清零 → when(leftFire) 置位 → when(isFlush) 清零，后写的优先（:110-112）。
+# leftFire = left.valid && right.ready && !block（:109）；data = RegEnable(left.bits, leftFire)（:115）。
+# left.ready := right.ready && !block（:114），纯组合，不看本级 valid。
+stages:
+  - {id: I, sub: "输入"}
+  - {id: C, sub: "组合逻辑"}
+  - {id: O, sub: "输出"}
+nodes:
+  - {id: lv, type: in, label: "left.valid", stage: I, row: 0}
+  - {id: rr, type: in, label: "right.ready", stage: I, row: 1}
+  - {id: blk, type: in, label: "block", stage: I, row: 2}
+  - {id: lb, type: in, label: "left.bits", stage: I, row: 3}
+  - {id: rof, type: in, label: "rightOutFire", stage: I, row: -1}
+  - {id: fl, type: in, label: "isFlush", stage: I, row: -2}
+  - {id: nb, type: not, stage: C, row: 2}
+  - {id: lf, type: and, label: "leftFire", stage: C, row: 0, col: 1}
+  - {id: rdy, type: and, label: "left.ready", stage: C, row: 2, col: 1, hl: true}
+  - {id: vn, type: block, label: "valid 次态\nflush→0 ＞ leftFire→1\n＞ rightOutFire→0 ＞ 保持", stage: C, row: -1, col: 2}
+  - {id: vreg, type: reg, label: "valid", between: [C, O], row: -1}
+  - {id: dreg, type: reg, label: "data", between: [C, O], row: 3}
+  - {id: rv, type: out, label: "right.valid", stage: O, row: -1}
+  - {id: rb, type: out, label: "right.bits", stage: O, row: 3}
+  - {id: lr, type: out, label: "left.ready（回上游）", stage: O, row: 2}
+edges:
+  - "lv -> lf"
+  - "rr -> lf"
+  - "blk -> nb"
+  - "nb -> lf"
+  - "rr -> rdy"
+  - "nb -> rdy"
+  - "rdy -> lr : 当拍反压 | hl"
+  - "lf -> vn"
+  - "rof -> vn"
+  - "fl -> vn"
+  - "vn -> vreg"
+  - "vreg -> vn : 保持 | fb via=top"
+  - "vreg -> rv"
+  - "lb -> dreg"
+  - "lf ~> dreg.en : 写使能"
+  - "dreg -> rb"
+legend: {reg: 寄存器, ctrl: 使能, fb: 保持（回环）, hl: ready 纯组合、不看 valid}
